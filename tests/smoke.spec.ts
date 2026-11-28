@@ -34,6 +34,16 @@ test.describe('structure', () => {
     }
   });
 
+  test('every page shows the business name, KVK number and email', async ({ page }) => {
+    for (const path of ['/', '/about', '/projects', '/projects/1', '/blog']) {
+      await page.goto(path);
+      const footer = page.locator('footer');
+      await expect(footer, `${path} footer`).toContainText('phymilad');
+      await expect(footer, `${path} footer`).toContainText('KVK 42200449');
+      await expect(footer.locator('a[href="mailto:phy.milad@gmail.com"]')).toBeVisible();
+    }
+  });
+
   test('project cards are crawlable links, not click handlers', async ({ page }) => {
     await page.goto('/projects');
     await expect(page.locator('a[href="/projects/1"]').first()).toBeVisible();

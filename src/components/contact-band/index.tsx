@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import { aboutPage, site } from '@/content/copy';
+import { aboutPage, business, site } from '@/content/copy';
 
 /** Closing call to action on the home and about pages. */
 export const ContactBand = () => (
@@ -17,6 +17,9 @@ export const ContactBand = () => (
     <div className="flex flex-wrap gap-3">
       <Button href={site.social[0]} leadingIcon="linkedin">
         Message on LinkedIn
+      </Button>
+      <Button href={`mailto:${business.email}`} variant="secondary" leadingIcon="mail">
+        Email
       </Button>
       <Button href={site.social[1]} variant="secondary" leadingIcon="github">
         GitHub

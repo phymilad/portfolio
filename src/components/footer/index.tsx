@@ -1,10 +1,14 @@
 import Link from 'next/link';
 import { Container } from '@/components/ui/container';
-import { footer, navLinks, site } from '@/content/copy';
+import { business, footer, navLinks, site } from '@/content/copy';
 
 const linkClass = 'text-fg-muted hover:text-accent-text text-sm transition-colors';
 
-/** The Footer component: brand, two link columns, then the copyright line. */
+/**
+ * The Footer component: brand, two link columns and the business details,
+ * then the copyright line. The business column is on every page because the
+ * KVK number and a contact email are required on a Dutch business website.
+ */
 export const Footer = () => (
   <footer className="border-line mt-24 border-t px-5 sm:px-8">
     <Container className="flex flex-col gap-10 pt-12 pb-10">
@@ -14,7 +18,7 @@ export const Footer = () => (
           <p className="text-fg-muted text-sm">{footer.blurb}</p>
         </div>
 
-        <div className="flex gap-16">
+        <div className="flex flex-wrap gap-x-16 gap-y-10">
           <div className="flex flex-col gap-3">
             <p className="eyebrow text-fg-subtle">Site</p>
             {navLinks.map((link) => (
@@ -38,6 +42,14 @@ export const Footer = () => (
             ))}
             <a href="/rss.xml" className={linkClass}>
               RSS
+            </a>
+          </div>
+          <div className="flex flex-col gap-3">
+            <p className="eyebrow text-fg-subtle">Business</p>
+            <span className="text-fg-muted text-sm">{business.name}</span>
+            <span className="text-fg-muted text-sm">KVK {business.kvk}</span>
+            <a href={`mailto:${business.email}`} className={linkClass}>
+              {business.email}
             </a>
           </div>
         </div>

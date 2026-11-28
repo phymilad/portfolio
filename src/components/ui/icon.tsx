@@ -54,6 +54,12 @@ const paths = {
       <circle cx="5" cy="19" r="1" />
     </>
   ),
+  mail: (
+    <>
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </>
+  ),
   check: <path d="M20 6 9 17l-5-5" />,
   play: <polygon points="6 3 20 12 6 21 6 3" />,
   'map-pin': (

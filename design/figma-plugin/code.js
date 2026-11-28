@@ -280,7 +280,8 @@ const COPY = {
     'Production platforms I have built or worked on. Each one has a short video walkthrough.',
   contactTitle: 'Get in touch',
   contactBody:
-    'The fastest way to reach me is LinkedIn. You can also find some of my projects on GitHub.',
+    'Message me on LinkedIn or send me an email. You can also find some of my projects on GitHub.',
+  business: { name: 'phymilad', kvk: '42200449', email: 'phy.milad@gmail.com' },
   projectsIntro:
     'Some of the production platforms I have built or worked on, each with a short video walkthrough.',
   blogIntro: 'Writing on building software: frontend, backend, architecture, and working with AI.',
@@ -1534,10 +1535,13 @@ async function buildNavigationPage() {
         width: desktop ? 340 : 350,
       });
       const cols = frame('columns', 'HORIZONTAL', { gap: desktop ? '16' : '12' });
-      top.appendChild(cols);
+      // Three columns overflow a phone, so Business wraps to its own row there.
+      if (desktop) top.appendChild(cols);
+      else add(top, wrap(cols, '10'), { w: 'FILL' });
       const columns = [
         ['Site', ['Projects', 'Blog', 'About']],
         ['Elsewhere', ['GitHub', 'LinkedIn', 'RSS']],
+        ['Business', [COPY.business.name, 'KVK ' + COPY.business.kvk, COPY.business.email]],
       ];
       for (const col of columns) {
         const f = frame(col[0], 'VERTICAL', { gap: '3' });
@@ -1560,7 +1564,7 @@ async function buildNavigationPage() {
       );
       return c;
     },
-    'Brand, two link columns, then the copyright line. All metadata in mono.',
+    'Brand, two link columns and the business details (name, KVK number, email), then the copyright line. All metadata in mono.',
   );
   await page.block(footer);
 
@@ -2642,8 +2646,11 @@ async function contactBand(parent, desktop) {
     desktop ? { width: 520 } : { fill: true },
   );
   const actions = frame('actions', 'HORIZONTAL', { gap: '3' });
-  band.appendChild(actions);
+  // flex-wrap on the site: three buttons do not fit one row on a phone.
+  if (desktop) band.appendChild(actions);
+  else add(band, wrap(actions, '3'), { w: 'FILL' });
   actions.appendChild(button('Primary', 'Message on LinkedIn', { leading: 'linkedin' }));
+  actions.appendChild(button('Secondary', 'Email', { leading: 'mail' }));
   actions.appendChild(button('Secondary', 'GitHub', { leading: 'github' }));
   return band;
 }

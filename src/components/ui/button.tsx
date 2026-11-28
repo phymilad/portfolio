@@ -5,7 +5,8 @@ import { Icon, type IconName } from './icon';
 /**
  * The Button component set in Figma: Variant × Size, with optional leading and
  * trailing icons. Renders a Link for internal hrefs, an external anchor for
- * http(s) hrefs, and a <button> otherwise, so navigation stays crawlable.
+ * http(s) hrefs, a plain anchor for mailto:/tel:, and a <button> otherwise, so
+ * navigation stays crawlable.
  */
 
 const variants = {
@@ -62,6 +63,14 @@ export const Button = (props: ButtonProps) => {
 
   if ('href' in rest && rest.href !== undefined) {
     const { href, ...anchor } = rest;
+    // mailto: and tel: hand off to another app, so no new tab and no router.
+    if (/^(mailto|tel):/.test(href)) {
+      return (
+        <a href={href} className={`group ${cls}`} {...anchor}>
+          {content}
+        </a>
+      );
+    }
     return /^https?:\/\//.test(href) ? (
       <a
         href={href}

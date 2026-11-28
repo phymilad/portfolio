@@ -22,6 +22,17 @@ export const site = {
   social: ['https://www.linkedin.com/in/phymilad/', 'https://github.com/phymilad'],
 } as const;
 
+/**
+ * The registered business (eenmanszaak) behind the site. Dutch law expects a
+ * business website to show its name, KVK number and a contact email, so the
+ * footer prints these on every page.
+ */
+export const business = {
+  name: 'phymilad',
+  kvk: '42200449',
+  email: 'phy.milad@gmail.com',
+} as const;
+
 export const nav = {
   home: 'Home',
   about: 'About',
@@ -126,7 +137,7 @@ export const aboutPage = {
 
   contactTitle: 'Get in touch',
   contactBody:
-    'The fastest way to reach me is LinkedIn. You can also find some of my projects on GitHub.',
+    'Message me on LinkedIn or send me an email. You can also find some of my projects on GitHub.',
 } as const;
 
 export const projectsPage = {
