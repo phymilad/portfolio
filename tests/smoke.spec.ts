@@ -1,4 +1,7 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test } from '@playwright/test';
+import { GOOGLE_PLAY_URL } from '../src/content/moonmender';
 
 test.describe('routing', () => {
   test('every primary route responds', async ({ page }) => {
@@ -148,6 +151,70 @@ test.describe('blog', () => {
 
     const href = await tagLinks.first().getAttribute('href');
     expect((await page.goto(href!))?.status()).toBe(200);
+  });
+});
+
+test.describe('moonmender', () => {
+  const pages = ['/moonmender', '/moonmender/privacy', '/moonmender/terms', '/moonmender/support'];
+
+  test('every page responds with one h1, a description and the business details', async ({
+    page,
+  }) => {
+    for (const path of pages) {
+      const response = await page.goto(path);
+      expect(response?.status(), `${path} should be 200`).toBe(200);
+      await expect(page.locator('h1'), `${path} should have one h1`).toHaveCount(1);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S/);
+
+      // Shown once, by the site footer, as on every other page.
+      const footer = page.locator('footer');
+      await expect(footer, `${path} footer`).toContainText('phymilad');
+      await expect(footer, `${path} footer`).toContainText('KVK 42200449');
+      await expect(footer.locator('a[href="mailto:phy.milad@gmail.com"]')).toBeVisible();
+    }
+  });
+
+  test('the legal documents render with their date and working links', async ({ page }) => {
+    for (const path of ['/moonmender/privacy', '/moonmender/terms']) {
+      await page.goto(path);
+      await expect(page.locator('main time[datetime]')).toHaveCount(1);
+      await expect(page.locator('main')).toContainText('Last updated:');
+      await expect(page.locator('main h2').first()).toBeVisible();
+      // <https://…> autolinks only become links when compiled as Markdown, not MDX.
+      await expect(page.locator('main article a[href^="https://"]').first()).toBeAttached();
+    }
+  });
+
+  test('the Google Play button shows only once its URL is set', async ({ page }) => {
+    await page.goto('/moonmender');
+    const button = page.getByRole('link', { name: 'Get it on Google Play' });
+    await expect(button).toHaveCount(GOOGLE_PLAY_URL ? 1 : 0);
+  });
+
+  test('no third-party requests and no cookies', async ({ page, baseURL }) => {
+    const origin = new URL(baseURL!).origin;
+    const external: string[] = [];
+    page.on('request', (request) => {
+      const url = request.url();
+      if (/^https?:/.test(url) && new URL(url).origin !== origin) external.push(url);
+    });
+
+    for (const path of pages) {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+    }
+    expect(external).toEqual([]);
+    expect(await page.context().cookies()).toEqual([]);
+  });
+
+  test('app-ads.txt is served from the site root once it is added', async ({ request }) => {
+    test.skip(
+      !existsSync(join(__dirname, '..', 'public', 'app-ads.txt')),
+      'public/app-ads.txt not added yet',
+    );
+    const response = await request.get('/app-ads.txt', { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('text/plain');
   });
 });
 

@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { site } from '@/content/copy';
 import { projects } from '@/content/projects';
 import { getAllPosts, getAllTags } from '@/lib/blog';
+import { moonmenderPages } from '@/content/moonmender';
+import { getMoonmenderDoc } from '@/lib/moonmender';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const abs = (path: string) => new URL(path, site.url).toString();
@@ -34,5 +36,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly' as const,
       priority: 0.4,
     })),
+    { url: abs('/moonmender'), lastModified, changeFrequency: 'monthly', priority: 0.6 },
+    ...[moonmenderPages.privacy, moonmenderPages.terms].map((page) => {
+      // The document's own "Last updated" date, for the same reason as posts.
+      const iso = getMoonmenderDoc(page.doc).lastUpdatedIso;
+      return {
+        url: abs(page.href),
+        lastModified: iso ? new Date(`${iso}T00:00:00Z`) : lastModified,
+        changeFrequency: 'yearly' as const,
+        priority: 0.3,
+      };
+    }),
+    {
+      url: abs(moonmenderPages.support.href),
+      lastModified,
+      changeFrequency: 'yearly',
+      priority: 0.4,
+    },
   ];
 }

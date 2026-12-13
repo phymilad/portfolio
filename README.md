@@ -25,7 +25,8 @@ npm run dev          # http://localhost:3000
 ## Layout
 
 ```
-content/blog/*.mdx      posts (the only place content lives)
+content/blog/*.mdx      posts
+content/moonmender/     Moonmender privacy policy and terms, rendered as written
 src/app/                routes, plus robots.ts, sitemap.ts, rss.xml, OG images
 src/components/         ui/ primitives, mdx/ element map, feature components
 src/content/            site copy and project data as typed modules
@@ -75,6 +76,23 @@ Everything else is derived, with no extra work per post:
 Syntax highlighting runs at build time via Shiki, so no highlighter JavaScript
 is sent to the browser. Images go in `public/images/blog/` and render through
 `next/image`.
+
+## Moonmender pages
+
+`/moonmender` is the home of the Android game: a landing page, the privacy
+policy, the terms of service and a support page. They have no trackers and set
+no cookies, and the smoke tests check that.
+
+- **Privacy policy and terms** are `content/moonmender/privacy-policy.md` and
+  `terms-of-service.md`, rendered as plain Markdown exactly as written. Each
+  needs a `# Title` line and a `_Last updated: 13 December 2026_` line; the build
+  fails without them. Edit the file, and the page and its sitemap date follow.
+- **Google Play button**: hidden until `GOOGLE_PLAY_URL` in
+  `src/content/moonmender.ts` is set to the listing URL.
+- **app-ads.txt**: put the file AdMob gives you at `public/app-ads.txt`. It is
+  then served at `https://phymilad.vercel.app/app-ads.txt`, the root of the
+  domain, which is where AdMob looks. The Play listing's developer website must
+  be on this domain. A smoke test checks it is served once the file exists.
 
 ## Deploying
 
