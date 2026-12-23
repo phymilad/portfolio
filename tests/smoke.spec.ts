@@ -185,10 +185,11 @@ test.describe('moonmender', () => {
     }
   });
 
-  test('the Google Play button shows only once its URL is set', async ({ page }) => {
+  test('the Google Play badge links to the listing once its URL is set', async ({ page }) => {
     await page.goto('/moonmender');
-    const button = page.getByRole('link', { name: 'Get it on Google Play' });
-    await expect(button).toHaveCount(GOOGLE_PLAY_URL ? 1 : 0);
+    const badge = page.getByRole('link', { name: 'Get it on Google Play' });
+    await expect(badge).toHaveCount(GOOGLE_PLAY_URL ? 1 : 0);
+    if (GOOGLE_PLAY_URL) await expect(badge).toHaveAttribute('href', GOOGLE_PLAY_URL);
   });
 
   test('no third-party requests and no cookies', async ({ page, baseURL }) => {

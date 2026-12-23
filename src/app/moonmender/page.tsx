@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { PageIntro } from '@/components/ui/page-intro';
-import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { JsonLd } from '@/components/json-ld';
 import { breadcrumbSchema } from '@/utils/schema';
@@ -31,11 +31,24 @@ export default function Moonmender() {
       <PageIntro eyebrow={moonmender.kind} title={moonmender.name}>
         <p>{moonmender.tagline}</p>
         {GOOGLE_PLAY_URL && (
-          <div className="pt-6">
-            <Button href={GOOGLE_PLAY_URL} leadingIcon="play">
-              {moonmender.googlePlay}
-            </Button>
-          </div>
+          // Google's official badge, unmodified as its brand guidelines require.
+          // The file includes the clear space around the badge, so the negative
+          // margin lines the visible edge up with the text.
+          <a
+            href={GOOGLE_PLAY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 -ml-3 inline-block"
+          >
+            <Image
+              src="/images/google-play-badge.png"
+              alt={moonmender.googlePlay}
+              width={186}
+              height={72}
+              unoptimized
+              priority
+            />
+          </a>
         )}
       </PageIntro>
 

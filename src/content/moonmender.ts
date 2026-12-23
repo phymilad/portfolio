@@ -6,11 +6,11 @@
  */
 
 /**
- * The game's Google Play listing. The "Get it on Google Play" button on
- * /moonmender is hidden while this is null. Set it to the listing URL, e.g.
- * 'https://play.google.com/store/apps/details?id=…', and the button appears.
+ * The game's Google Play listing. The "Get it on Google Play" badge on
+ * /moonmender links here, and is hidden while this is null.
  */
-export const GOOGLE_PLAY_URL: string | null = null;
+export const GOOGLE_PLAY_URL: string | null =
+  'https://play.google.com/store/apps/details?id=com.phymilad.moonmender';
 
 export const moonmender = {
   name: 'Moonmender',

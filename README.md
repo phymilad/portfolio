@@ -87,8 +87,9 @@ no cookies, and the smoke tests check that.
   `terms-of-service.md`, rendered as plain Markdown exactly as written. Each
   needs a `# Title` line and a `_Last updated: 13 December 2026_` line; the build
   fails without them. Edit the file, and the page and its sitemap date follow.
-- **Google Play button**: hidden until `GOOGLE_PLAY_URL` in
-  `src/content/moonmender.ts` is set to the listing URL.
+- **Google Play badge**: links to `GOOGLE_PLAY_URL` in
+  `src/content/moonmender.ts`, and is hidden while that is null. The image is
+  Google's official badge; its brand guidelines do not allow altering it.
 - **app-ads.txt**: put the file AdMob gives you at `public/app-ads.txt`. It is
   then served at `https://phymilad.vercel.app/app-ads.txt`, the root of the
   domain, which is where AdMob looks. The Play listing's developer website must
