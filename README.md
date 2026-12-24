@@ -27,6 +27,7 @@ npm run dev          # http://localhost:3000
 ```
 content/blog/*.mdx      posts
 content/moonmender/     Moonmender privacy policy and terms, rendered as written
+content/zoosaic/        Zoosaic privacy policy and terms, rendered as written
 src/app/                routes, plus robots.ts, sitemap.ts, rss.xml, OG images
 src/components/         ui/ primitives, mdx/ element map, feature components
 src/content/            site copy and project data as typed modules
@@ -94,6 +95,18 @@ no cookies, and the smoke tests check that.
   then served at `https://phymilad.vercel.app/app-ads.txt`, the root of the
   domain, which is where AdMob looks. The Play listing's developer website must
   be on this domain. A smoke test checks it is served once the file exists.
+
+## Zoosaic pages
+
+`/zoosaic` is the home of the second Android game, built the same way as the
+Moonmender pages, with its own files:
+
+- **Privacy policy and terms** are `content/zoosaic/privacy-policy.md` and
+  `terms-of-service.md`, with the same two required lines as Moonmender's.
+- **Landing and support copy** is in `src/content/zoosaic.ts`.
+- **Google Play**: the landing page says "Coming soon to Google Play" while
+  `GOOGLE_PLAY_URL` in `src/content/zoosaic.ts` is null. Set it to the listing
+  URL and the official badge takes its place.
 
 ## Deploying
 

@@ -4,6 +4,8 @@ import { projects } from '@/content/projects';
 import { getAllPosts, getAllTags } from '@/lib/blog';
 import { moonmenderPages } from '@/content/moonmender';
 import { getMoonmenderDoc } from '@/lib/moonmender';
+import { zoosaicPages } from '@/content/zoosaic';
+import { getZoosaicDoc } from '@/lib/zoosaic';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const abs = (path: string) => new URL(path, site.url).toString();
@@ -49,6 +51,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
     {
       url: abs(moonmenderPages.support.href),
+      lastModified,
+      changeFrequency: 'yearly',
+      priority: 0.4,
+    },
+    { url: abs('/zoosaic'), lastModified, changeFrequency: 'monthly', priority: 0.6 },
+    ...[zoosaicPages.privacy, zoosaicPages.terms].map((page) => {
+      const iso = getZoosaicDoc(page.doc).lastUpdatedIso;
+      return {
+        url: abs(page.href),
+        lastModified: iso ? new Date(`${iso}T00:00:00Z`) : lastModified,
+        changeFrequency: 'yearly' as const,
+        priority: 0.3,
+      };
+    }),
+    {
+      url: abs(zoosaicPages.support.href),
       lastModified,
       changeFrequency: 'yearly',
       priority: 0.4,
