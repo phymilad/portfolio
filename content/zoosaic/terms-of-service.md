@@ -1,6 +1,6 @@
 # Zoosaic: Terms of Service
 
-_Last updated: 24 December 2026_
+_Last updated: 25 December 2026_
 
 These terms apply when you download and play **Zoosaic**. By playing, you agree to them. If you do
 not agree, please do not use the game. These terms do not limit your legal rights as a consumer.
@@ -60,7 +60,8 @@ EU law gives you that right.
 
 ## 5. Ads
 
-Zoosaic contains ads, shown by Google AdMob. They are limited to a PG content rating.
+Zoosaic contains ads, shown by Google AdMob. They are limited to a G (general audiences)
+content rating.
 
 - **Rewarded ads** are optional: you choose to watch one to earn coins. A rewarded ad may not always be
   available.

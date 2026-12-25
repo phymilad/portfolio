@@ -108,7 +108,8 @@ export const zoosaicSupport = {
   refundUrl: 'https://support.google.com/googleplay/answer/2479637',
 
   adsTitle: 'Ads and privacy choices',
-  adsIntro: 'Zoosaic shows ads from Google AdMob, limited to a PG content rating:',
+  adsIntro:
+    'Zoosaic shows ads from Google AdMob, limited to a G (general audiences) content rating:',
   ads: [
     [
       'Rewarded ads',

@@ -1,6 +1,6 @@
 # Zoosaic: Privacy Policy
 
-_Last updated: 24 December 2026_
+_Last updated: 25 December 2026_
 
 This policy explains what happens to your data when you play **Zoosaic** on Android. In short: the
 game has no accounts, and we have no server. Your progress is stored on your device, not with us.
@@ -52,8 +52,8 @@ backup. After you reset your progress or uninstall the game, a copy may remain t
 ### 3.1 Ads (Google AdMob)
 
 Zoosaic shows ads from Google AdMob: optional rewarded ads, and full-screen ads between puzzles. Ads
-are limited to a PG content rating. To show ads, the game contains Google's ads software, the Google
-Mobile Ads SDK. This software may collect and share:
+are limited to a G (general audiences) content rating. To show ads, the game contains Google's ads
+software, the Google Mobile Ads SDK. This software may collect and share:
 
 - your IP address, which can show your approximate location
 - how you interact with the app, such as taps and ad views
