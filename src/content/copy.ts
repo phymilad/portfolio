@@ -30,6 +30,7 @@ export const site = {
 export const business = {
   name: 'phymilad',
   kvk: '42200449',
+  vatId: 'NL005578005B87',
   email: 'phy.milad@gmail.com',
 } as const;
 

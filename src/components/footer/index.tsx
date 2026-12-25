@@ -48,6 +48,7 @@ export const Footer = () => (
             <p className="eyebrow text-fg-subtle">Business</p>
             <span className="text-fg-muted text-sm">{business.name}</span>
             <span className="text-fg-muted text-sm">KVK {business.kvk}</span>
+            <span className="text-fg-muted text-sm">VAT ID (btw-id): {business.vatId}</span>
             <a href={`mailto:${business.email}`} className={linkClass}>
               {business.email}
             </a>

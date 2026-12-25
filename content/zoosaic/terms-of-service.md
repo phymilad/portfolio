@@ -8,7 +8,8 @@ not agree, please do not use the game. These terms do not limit your legal right
 ## 1. Who we are
 
 Zoosaic is made by **phymilad**, a one-person business (eenmanszaak) registered in the Netherlands:
-Chamber of Commerce (KVK) 42200449, Poststraat 3 F 2, 6135KR Sittard, the Netherlands,
+Chamber of Commerce (KVK) 42200449, VAT ID (btw-id): NL005578005B87,
+Poststraat 3 F 2, 6135KR Sittard, the Netherlands,
 **phy.milad@gmail.com**.
 
 ## 2. Your license to play
