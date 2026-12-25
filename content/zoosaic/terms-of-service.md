@@ -26,8 +26,8 @@ before you buy anything.
 ## 3. Coins
 
 You can use coins for optional hints and lightbulbs. You earn coins when you solve a puzzle for the
-first time and when you watch an optional ad. You can also buy packs of 100, 175 or 300 coins. No
-puzzle requires a purchase or a rewarded ad.
+first time, and you can get more by watching optional ads (see section 5). You can also buy packs of
+100, 175 or 300 coins. No puzzle requires a purchase or a rewarded ad.
 
 - Coins are virtual and can only be used in Zoosaic.
 - Coins cannot be transferred to another person or to another game.
@@ -63,8 +63,8 @@ EU law gives you that right.
 Zoosaic contains ads, shown by Google AdMob. They are limited to a G (general audiences)
 content rating.
 
-- **Rewarded ads** are optional: you choose to watch one to earn coins. A rewarded ad may not always be
-  available.
+- **Rewarded ads** are optional: you choose to watch one to get a reward. The reward can be coins, one
+  hint per puzzle, or a doubled coin reward. A rewarded ad may not always be available.
 - **Full-screen ads** can appear between puzzles, at most one for every three newly solved puzzles.
 
 Where consent is required, Google's consent form appears before the ads software starts. If you refuse

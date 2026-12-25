@@ -4,8 +4,9 @@ _Last updated: 25 December 2026_
 
 This policy explains what happens to your data when you play **Zoosaic** on Android. In short: the
 game has no accounts, and we have no server. Your progress is stored on your device, not with us.
-Google receives data for ads and purchases. We receive only the emails you send us, and the order
-information, statistics and technical reports that Google shows us.
+Google receives data for ads and purchases. Vercel, which hosts this website, receives technical data
+when you open a page here. We receive only the emails you send us, the order information, statistics
+and technical reports that Google shows us, and the technical logs of this website.
 
 ## 1. Who we are
 
@@ -128,6 +129,31 @@ address, so Google processes these emails as our email provider.
 
 Please do not send us card details or passwords.
 
+### 3.6 Visiting this website
+
+The game's **Settings** open pages on this website, such as this policy. Before a page opens, the game
+sends a small request to check that the page can be reached. With that request, and when you visit
+this website, our hosting provider Vercel receives technical data:
+
+- your IP address, which can show your approximate location
+- the page that was requested, and the time
+- technical information about your browser or device, such as the browser type
+
+Vercel can show us part of this data in the logs of the website.
+
+- **Purpose:** to show you the pages, and to keep the website working and secure.
+- **Legal basis:** our legitimate interest (Article 6(1)(f) GDPR) in offering a website that works and
+  is secure.
+- **How long it is kept:** Vercel decides this. You can read more in
+  [Vercel's privacy notice](https://vercel.com/legal/privacy-notice).
+
+We use no analytics service on this website, and the website itself sets no cookies. If you use the
+button for the light or dark theme, your browser saves that choice on your device. It is not sent to
+us.
+
+The project pages on this website, which are not about Zoosaic, contain YouTube videos. If you open
+one of those pages, Google receives data such as your IP address, and YouTube sets cookies.
+
 ## 4. Permissions
 
 The game uses these Android permissions:
@@ -143,12 +169,16 @@ The game does not ask for access to your location, contacts, camera, microphone 
 
 ## 5. Who receives data
 
-Google receives the data described in section 3: for ads, for purchases, for statistics and technical
-reports, and as our email provider. For users in the EEA and Switzerland, Google names Google Ireland
+Google receives the data described in sections 3.1 to 3.5: for ads, for purchases, for statistics and
+technical reports, and as our email provider. It also receives data when you open a page with a
+YouTube video on this website. For users in the EEA and Switzerland, Google names Google Ireland
 Limited as the responsible company.
 
 Google may share ads data with other companies that take part in showing and measuring ads. Where the
 consent form appears, it lists these companies.
+
+Vercel Inc., a company in the United States, receives the data described in section 3.6, because it
+hosts this website.
 
 ## 6. Transfers outside the EEA
 
@@ -157,6 +187,9 @@ relies on decisions of the European Commission that a country protects personal 
 including the EU-U.S. Data Privacy Framework, and on the European Commission's Standard Contractual
 Clauses. Google explains this on its page about
 [data transfer frameworks](https://policies.google.com/privacy/frameworks).
+
+Vercel processes data in the United States. Vercel says that it is certified under the EU-U.S. Data
+Privacy Framework and that it uses Standard Contractual Clauses.
 
 ## 7. Users under 16
 

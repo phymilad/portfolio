@@ -113,7 +113,7 @@ export const zoosaicSupport = {
   ads: [
     [
       'Rewarded ads',
-      'optional ads that you can watch to earn coins. They may not always be available.',
+      'optional ads that you can watch to get coins, one hint per puzzle, or a doubled coin reward. They may not always be available.',
     ],
     [
       'Full-screen ads',
