@@ -6,10 +6,11 @@
  */
 
 /**
- * The game's Google Play listing. While this is null, /zoosaic says "Coming soon
- * to Google Play". Set it to the listing URL and the official badge takes over.
+ * The game's Google Play listing. The "Get it on Google Play" badge on /zoosaic
+ * links here. If this is null, the page says "Coming soon to Google Play".
  */
-export const GOOGLE_PLAY_URL: string | null = null;
+export const GOOGLE_PLAY_URL: string | null =
+  'https://play.google.com/store/apps/details?id=com.phymilad.zoosaic';
 
 export const zoosaic = {
   name: 'Zoosaic',

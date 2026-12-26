@@ -104,9 +104,9 @@ Moonmender pages, with its own files:
 - **Privacy policy and terms** are `content/zoosaic/privacy-policy.md` and
   `terms-of-service.md`, with the same two required lines as Moonmender's.
 - **Landing and support copy** is in `src/content/zoosaic.ts`.
-- **Google Play**: the landing page says "Coming soon to Google Play" while
-  `GOOGLE_PLAY_URL` in `src/content/zoosaic.ts` is null. Set it to the listing
-  URL and the official badge takes its place.
+- **Google Play badge**: links to `GOOGLE_PLAY_URL` in
+  `src/content/zoosaic.ts`. If that is null, the landing page says "Coming soon
+  to Google Play" instead.
 
 ## Deploying
 
